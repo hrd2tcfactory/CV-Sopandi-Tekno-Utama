@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CV Sopandi Tekno Utama — Driven by Innovation, Powered by Precision</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #06101f;
+    --navy2: #0c1c35;
+    --steel: #152744;
+    --mid: #1a3256;
+    --blue: #1565C0;
+    --accent: #2196F3;
+    --bright: #42A5F5;
+    --silver: #90A4AE;
+    --light: #B0BEC5;
+    --white: #F0F4F8;
+    --gold: #FFC107;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    background: rgba(6,16,31,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(33,150,243,0.15);
+  }
+  .nav-logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .nav-logo span:first-child {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .nav-logo span:last-child {
+    font-size: 0.62rem;
+    color: var(--silver);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--light);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 0.45rem 1.2rem;
+    border-radius: 2px;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--bright); color: #fff !important; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(21,101,192,0.18) 0%, transparent 70%),
+      linear-gradient(135deg, #06101f 0%, #0c1c35 60%, #091828 100%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(33,150,243,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(33,150,243,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 80% at 60% 50%, black 30%, transparent 100%);
+  }
+  .hero-accent-line {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, transparent, var(--accent), transparent);
+    opacity: 0.6;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(33,150,243,0.4);
+    padding: 0.3rem 0.9rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--light);
+    max-width: 560px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { background: var(--bright); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem;
+    left: 5%;
+    right: 5%;
+    display: flex;
+    gap: 3rem;
+    z-index: 2;
+    animation: fadeUp 0.8s 0.5s ease both;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-stat strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .hero-stat span {
+    font-size: 0.72rem;
+    color: var(--silver);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .hero-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+    align-self: stretch;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    padding: 6rem 5%;
+    z-index: 1;
+  }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    color: var(--white);
+    margin-bottom: 1.2rem;
+  }
+  .section-intro {
+    font-size: 1.05rem;
+    color: var(--light);
+    max-width: 680px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3.5rem;
+  }
+  .about-text p {
+    color: var(--light);
+    font-weight: 300;
+    line-height: 1.9;
+    margin-bottom: 1.2rem;
+  }
+  .about-visi {
+    background: linear-gradient(135deg, var(--steel), var(--mid));
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 1.8rem;
+    margin-top: 1.5rem;
+  }
+  .about-visi h4 {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .about-visi p {
+    color: var(--white);
+    font-style: italic;
+    font-size: 1rem;
+  }
+  .about-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .stat-card {
+    background: rgba(21,39,68,0.6);
+    border: 1px solid rgba(33,150,243,0.12);
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: rgba(33,150,243,0.4); }
+  .stat-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+  .stat-card strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .stat-card span {
+    font-size: 0.8rem;
+    color: var(--silver);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── PRODUCTS ── */
+  #produk { background: var(--navy); }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .product-card {
+    background: linear-gradient(160deg, var(--steel) 0%, var(--navy2) 100%);
+    border: 1px solid rgba(33,150,243,0.1);
+    padding: 2rem 1.5rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .product-card:hover { transform: translateY(-4px); border-color: rgba(33,150,243,0.3); }
+  .product-card:hover::before { opacity: 1; }
+  .product-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+  }
+  .product-card h3 {
+    font-size: 1.3rem;
+    color: var(--white);
+    margin-bottom: 0.6rem;
+  }
+  .product-card p {
+    font-size: 0.88rem;
+    color: var(--silver);
+    line-height: 1.7;
+  }
+
+  /* ── TECH ── */
+  #teknologi {
+    background: var(--navy2);
+  }
+  .tech-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 3.5rem;
+  }
+  .tech-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .tech-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    background: rgba(21,39,68,0.5);
+    border: 1px solid rgba(33,150,243,0.12);
+    transition: all 0.2s;
+  }
+  .tech-item:hover { border-color: rgba(33,150,243,0.4); background: rgba(21,101,192,0.12); }
+  .tech-check {
+    width: 36px;
+    height: 36px;
+    background: rgba(33,150,243,0.15);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+  .tech-item h4 {
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.2rem;
+  }
+  .tech-item p { font-size: 0.82rem; color: var(--silver); }
+  .tech-visual {
+    position: relative;
+    height: 360px;
+    background: linear-gradient(135deg, var(--steel), var(--navy));
+    border: 1px solid rgba(33,150,243,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .tech-visual-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(33,150,243,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(33,150,243,0.08) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .tech-cnc-label {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .tech-cnc-label span {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: rgba(33,150,243,0.15);
+    letter-spacing: 0.1em;
+    line-height: 1;
+  }
+  .tech-cnc-label strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* ── UNIT USAHA ── */
+  #unit { background: var(--navy); }
+  .unit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .unit-card {
+    background: var(--navy2);
+    border: 1px solid rgba(33,150,243,0.1);
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s;
+    overflow: hidden;
+  }
+  .unit-card:hover { border-color: rgba(33,150,243,0.35); transform: translateY(-3px); }
+  .unit-number {
+    position: absolute;
+    top: 1.5rem; right: 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: rgba(33,150,243,0.06);
+    line-height: 1;
+  }
+  .unit-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .unit-card h3 {
+    font-size: 1.4rem;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+  .unit-card p {
+    font-size: 0.88rem;
+    color: var(--light);
+    line-height: 1.75;
+    margin-bottom: 1.2rem;
+  }
+  .unit-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(33,150,243,0.3);
+    padding: 0.2rem 0.6rem;
+  }
+  .unit-card.featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--steel), var(--navy2));
+    border-color: rgba(33,150,243,0.25);
+  }
+
+  /* ── KEUNGGULAN ── */
+  #keunggulan { background: var(--navy2); }
+  .unggulan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .unggulan-card {
+    padding: 2.5rem 2rem;
+    background: rgba(21,39,68,0.4);
+    border-top: 2px solid var(--accent);
+    border-left: 1px solid rgba(33,150,243,0.1);
+    border-right: 1px solid rgba(33,150,243,0.1);
+    border-bottom: 1px solid rgba(33,150,243,0.1);
+    transition: background 0.3s;
+  }
+  .unggulan-card:hover { background: rgba(21,101,192,0.12); }
+  .unggulan-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .unggulan-card h3 {
+    font-size: 1.35rem;
+    color: var(--white);
+    margin-bottom: 0.7rem;
+  }
+  .unggulan-card p { font-size: 0.88rem; color: var(--silver); line-height: 1.75; }
+
+  /* ── PEMBELIAN ── */
+  #pembelian { background: var(--navy); }
+  .buy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .buy-card {
+    background: var(--navy2);
+    border: 1px solid rgba(33,150,243,0.12);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .buy-card:hover { border-color: rgba(33,150,243,0.35); transform: translateY(-3px); }
+  .buy-card.featured {
+    background: linear-gradient(160deg, var(--blue) 0%, var(--steel) 100%);
+    border-color: var(--accent);
+  }
+  .buy-badge {
+    display: inline-block;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.25rem 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .buy-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .buy-card h3 {
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .buy-card p { font-size: 0.88rem; color: var(--light); line-height: 1.75; margin-bottom: 1.8rem; }
+  .buy-card .btn-primary, .buy-card .btn-outline {
+    display: inline-block;
+    font-size: 0.85rem;
+  }
+
+  /* ── CTA BANNER ── */
+  #cta-banner {
+    background: linear-gradient(135deg, #0d2444 0%, #0a1628 50%, #0d2444 100%);
+    border-top: 1px solid rgba(33,150,243,0.2);
+    border-bottom: 1px solid rgba(33,150,243,0.2);
+    text-align: center;
+    padding: 5rem 5%;
+  }
+  #cta-banner h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+  }
+  #cta-banner p { color: var(--light); font-size: 1.05rem; margin-bottom: 2.5rem; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ── MITRA ── */
+  #mitra { background: var(--navy2); }
+  .mitra-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .mitra-logo {
+    background: rgba(21,39,68,0.5);
+    border: 1px solid rgba(33,150,243,0.1);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--silver);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .mitra-logo:hover { border-color: rgba(33,150,243,0.3); color: var(--light); }
+
+  /* ── KONTAK ── */
+  #kontak { background: var(--navy); }
+  .kontak-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 3.5rem;
+  }
+  .kontak-info h3 {
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .kontak-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .kontak-item:last-child { border-bottom: none; }
+  .kontak-ico {
+    width: 40px;
+    height: 40px;
+    background: rgba(33,150,243,0.12);
+    border: 1px solid rgba(33,150,243,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+  .kontak-item h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-bottom: 0.3rem;
+  }
+  .kontak-item a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  .kontak-item a:hover { color: var(--accent); }
+  .kontak-item p { color: var(--white); font-size: 0.95rem; }
+
+  .kontak-form {
+    background: var(--navy2);
+    border: 1px solid rgba(33,150,243,0.12);
+    padding: 2.5rem;
+  }
+  .kontak-form h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-bottom: 0.4rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(6,16,31,0.8);
+    border: 1px solid rgba(33,150,243,0.15);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { height: 100px; resize: vertical; }
+  .form-group select option { background: var(--navy2); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #040d18;
+    border-top: 1px solid rgba(33,150,243,0.1);
+    padding: 3rem 5% 2rem;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand .logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .footer-brand .tagline {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--silver);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .footer-brand p {
+    font-size: 0.85rem;
+    color: var(--silver);
+    line-height: 1.7;
+  }
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.5rem; }
+  .footer-col a {
+    color: var(--silver);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.78rem; color: var(--silver); }
+  .footer-socials { display: flex; gap: 0.8rem; }
+  .social-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(33,150,243,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--silver);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── WA FLOAT ── */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 200;
+    background: #25D366;
+    color: #fff;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .about-grid, .tech-inner, .kontak-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .unit-grid { grid-template-columns: 1fr; }
+    .unit-card.featured { grid-column: span 1; }
+    .unggulan-grid, .buy-grid { grid-template-columns: 1fr; }
+    .mitra-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; bottom: 2rem; }
+    .hero-divider { display: none; }
+  }
+  @media (max-width: 600px) {
+    .product-grid { grid-template-columns: 1fr; }
+    .mitra-grid { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 4rem 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>CV SOPANDI TEKNO UTAMA</span>
+    <span>Automotive Manufacturer · Since 2019</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#produk">Produk</a></li>
+    <li><a href="#teknologi">Teknologi</a></li>
+    <li><a href="#unit">Unit Usaha</a></li>
+    <li><a href="#pembelian">Pembelian</a></li>
+    <li><a href="#kontak" class="nav-cta">Hubungi Kami</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-accent-line"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Produsen Aksesoris Otomotif · Ciwidey, Bandung</div>
+    <h1 class="hero-title">Driven by <em>Innovation</em>,<br>Powered by <em>Precision</em></h1>
+    <p class="hero-sub">Mengutamakan kualitas, presisi, dan keunggulan teknologi CNC Machining dalam setiap produk aksesoris otomotif yang kami hasilkan untuk pasar Indonesia dan nasional.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/6285159004377?text=Halo,%20saya%20ingin%20request%20penawaran%20dari%20CV%20Sopandi%20Tekno%20Utama" target="_blank" class="btn-primary">⚙ Request Penawaran</a>
+      <a href="#pembelian" class="btn-outline">🛒 Beli Produk</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong>2019</strong><span>Berdiri Sejak</span></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><strong>50+</strong><span>Karyawan</span></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><strong>60%</strong><span>Marketplace</span></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><strong>40%</strong><span>Distributor Nasional</span></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><strong>100%</strong><span>In-House Production</span></div>
+  </div>
+</section>
+
+<!-- TENTANG KAMI -->
+<section id="about">
+  <div class="section-label">Profil Perusahaan</div>
+  <h2 class="section-title">Tentang Kami</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Berawal dari sebuah <strong>workshop custom CVT</strong> di Ciwidey, Kabupaten Bandung pada tahun <strong>2019</strong>, kami tumbuh secara organik menjadi salah satu produsen aksesoris otomotif berbasis CNC Machining yang dipercaya di Indonesia.</p>
+      <p>Perjalanan kami bukan sekadar pertumbuhan bisnis — ini adalah transformasi nyata dari skala rumahan menjadi entitas manufaktur modern. Kami mengembangkan merek unggulan sendiri, <strong>2TC Factory</strong>, sebagai lini utama untuk segmentasi roda dua, dan <strong>BOS Project</strong> untuk segmen roda empat.</p>
+      <p>Pada tahun <strong>2024</strong>, perusahaan resmi bertransformasi menjadi <strong>CV Sopandi Tekno Utama</strong> — sebuah ekosistem manufaktur terintegrasi yang melayani pasar marketplace (60%) dan jaringan distributor di seluruh Indonesia (40%), dengan seluruh proses produksi dilakukan secara in-house tanpa ketergantungan vendor eksternal.</p>
+      <div class="about-visi">
+        <h4>Visi Perusahaan</h4>
+        <p>"Memajukan industri otomotif dalam negeri melalui produk berkualitas tinggi berbasis teknologi CNC Machining."</p>
+      </div>
+      <div class="about-visi" style="margin-top:0.8rem; border-left-color: var(--silver);">
+        <h4>Misi Perusahaan</h4>
+        <p>"Menghadirkan produk presisi tinggi, konsisten, dan scalable untuk kebutuhan retail maupun industri otomotif nasional."</p>
+      </div>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-icon">🏭</div><div><strong>2019 → 2024</strong><span>Dari Workshop Custom ke Manufaktur CV</span></div></div>
+      <div class="stat-card"><div class="stat-icon">👥</div><div><strong>>50 Orang</strong><span>Tenaga Kerja Profesional</span></div></div>
+      <div class="stat-card"><div class="stat-icon">🛒</div><div><strong>60% Marketplace</strong><span>Shopee, TikTok Shop & Platform Digital</span></div></div>
+      <div class="stat-card"><div class="stat-icon">🚚</div><div><strong>40% Distributor</strong><span>Jaringan Distribusi Seluruh Indonesia</span></div></div>
+      <div class="stat-card"><div class="stat-icon">⚙️</div><div><strong>100% In-House</strong><span>Produksi Penuh Tanpa Vendor Eksternal</span></div></div>
+      <div class="stat-card"><div class="stat-icon">📍</div><div><strong>Ciwidey, Bandung</strong><span>Kabupaten Bandung, Jawa Barat</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section id="produk">
+  <div class="section-label">Lini Produk</div>
+  <h2 class="section-title">Produk Kami</h2>
+  <p class="section-intro">Kami memproduksi aksesoris otomotif presisi tinggi dengan standar manufaktur industri — dari komponen kecil hingga aksesori performa yang digunakan jutaan pengguna kendaraan di Indonesia.</p>
+  <div class="product-grid reveal">
+    <div class="product-card">
+      <div class="product-icon">🎯</div>
+      <h3>Presisi Tinggi</h3>
+      <p>Setiap produk diproses dengan mesin CNC untuk akurasi dimensi yang ketat dan konsisten di setiap unit produksi.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">🔩</div>
+      <h3>Material Berkualitas</h3>
+      <p>Menggunakan bahan baku pilihan — aluminium, stainless steel, dan material otomotif grade tinggi yang kuat dan tahan lama.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">⚙️</div>
+      <h3>Durable & Tahan Lama</h3>
+      <p>Dirancang dan diuji untuk ketahanan jangka panjang di berbagai kondisi pemakaian dan iklim Indonesia.</p>
+    </div>
+    <div class="product-card">
+      <div class="product-icon">✨</div>
+      <h3>Estetika Premium</h3>
+      <p>Finishing rapi dan profesional — tampilan yang menarik tanpa mengorbankan fungsi dan performa produk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEKNOLOGI -->
+<section id="teknologi">
+  <div class="section-label">Keunggulan Produksi</div>
+  <h2 class="section-title">Teknologi CNC Machining</h2>
+  <div class="tech-inner reveal">
+    <div>
+      <p class="section-intro" style="margin-bottom:2rem;">CV Sopandi Tekno Utama mengandalkan teknologi <strong>CNC (Computer Numerical Control) Machining</strong> sebagai tulang punggung seluruh proses produksi kami — memungkinkan produksi massal dengan akurasi ekstrem, konsistensi terjaga, dan efisiensi operasional optimal.</p>
+      <div class="tech-highlights">
+        <div class="tech-item">
+          <div class="tech-check">✓</div>
+          <div>
+            <h4>Akurasi Tinggi</h4>
+            <p>Toleransi dimensi ketat hingga mikron — setiap produk identik dan presisi</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-check">✓</div>
+          <div>
+            <h4>Konsistensi Produksi</h4>
+            <p>Ribuan unit dengan kualitas seragam — tidak ada variasi yang merugikan konsumen</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-check">✓</div>
+          <div>
+            <h4>Efisiensi Optimal</h4>
+            <p>Proses otomatis mengurangi human error, mempercepat output, dan menekan biaya produksi</p>
+          </div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-check">✓</div>
+          <div>
+            <h4>Kapasitas Mass Production</h4>
+            <p>Siap melayani order skala besar untuk distributor dan mitra B2B seluruh Indonesia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tech-visual">
+      <div class="tech-visual-grid"></div>
+      <div class="tech-cnc-label">
+        <span>CNC</span>
+        <strong>Computer Numerical Control</strong>
+        <p style="color:var(--silver);font-size:0.8rem;margin-top:0.5rem;letter-spacing:0.08em;">MACHINING TECHNOLOGY</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIT USAHA -->
+<section id="unit">
+  <div class="section-label">Ekosistem Bisnis</div>
+  <h2 class="section-title">Ekosistem Bisnis Terintegrasi</h2>
+  <p class="section-intro">CV Sopandi Tekno Utama mengembangkan berbagai unit usaha strategis untuk mendukung rantai nilai industri otomotif secara menyeluruh — mulai dari produksi, pengembangan produk, hingga distribusi ke pasar.</p>
+  <div class="unit-grid reveal">
+    <div class="unit-card featured">
+      <div class="unit-number">01</div>
+      <div class="unit-icon">🏭</div>
+      <h3>2TC Factory</h3>
+      <p>Unit manufaktur utama CV Sopandi Tekno Utama yang berfokus pada produksi aksesoris otomotif roda dua berbasis teknologi CNC Machining. Sebagai merek unggulan perusahaan, 2TC Factory menjadi tulang punggung produksi dengan standar presisi tinggi dan kapasitas mass production yang scalable untuk memenuhi kebutuhan distributor dan pasar marketplace.</p>
+      <div class="unit-tags">
+        <span class="tag">Produksi Massal</span>
+        <span class="tag">CNC Machining</span>
+        <span class="tag">Roda Dua</span>
+        <span class="tag">Merek Utama</span>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-number">02</div>
+      <div class="unit-icon">🔧</div>
+      <h3>Two Stroke</h3>
+      <p>Unit inovasi dan pengembangan produk yang berfokus pada segmen mesin dua tak — mendukung ekosistem produk otomotif roda dua dengan solusi performa dan aksesori terspesialisasi.</p>
+      <div class="unit-tags">
+        <span class="tag">Inovasi</span>
+        <span class="tag">Roda Dua</span>
+        <span class="tag">R&D</span>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-number">03</div>
+      <div class="unit-icon">🛍️</div>
+      <h3>Stechking Shop / Proper CVT</h3>
+      <p>Kanal distribusi retail yang menyediakan berbagai produk CVT custom melalui marketplace dan platform digital untuk menjangkau konsumen secara langsung dan efisien.</p>
+      <div class="unit-tags">
+        <span class="tag">Retail</span>
+        <span class="tag">Shopee</span>
+        <span class="tag">TikTok Shop</span>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-number">04</div>
+      <div class="unit-icon">🔩</div>
+      <h3>E-Bolt</h3>
+      <p>Unit produksi komponen kecil — menyediakan custom baut stainless dengan standar kekuatan dan akurasi tinggi untuk kebutuhan otomotif retail dan industri.</p>
+      <div class="unit-tags">
+        <span class="tag">Custom Bolt</span>
+        <span class="tag">Stainless</span>
+        <span class="tag">Marketplace</span>
+      </div>
+    </div>
+    <div class="unit-card">
+      <div class="unit-number">05</div>
+      <div class="unit-icon">🚗</div>
+      <h3>BOS Project</h3>
+      <p>Unit yang menangani pengembangan dan produksi aksesoris mobil diesel domestik dalam negeri — melengkapi ekosistem bisnis dengan segmen roda empat yang berkembang pesat.</p>
+      <div class="unit-tags">
+        <span class="tag">Aksesoris Mobil</span>
+        <span class="tag">Roda Empat</span>
+        <span class="tag">Diesel</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan">
+  <div class="section-label">Nilai Perusahaan</div>
+  <h2 class="section-title">Mengapa Memilih Kami?</h2>
+  <p class="section-intro">Kami bukan sekadar produsen. Kami adalah mitra manufaktur yang berkomitmen pada kualitas, konsistensi, dan pertumbuhan bersama mitra bisnis kami.</p>
+  <div class="unggulan-grid reveal">
+    <div class="unggulan-card">
+      <div class="unggulan-icon">🏭</div>
+      <h3>Presisi Tinggi</h3>
+      <p>Setiap produk dihasilkan melalui proses CNC Machining dengan toleransi dimensi ketat. Tidak ada kompromi dalam hal akurasi — standar kami adalah konsistensi absolut di setiap unit.</p>
+    </div>
+    <div class="unggulan-card">
+      <div class="unggulan-icon">🥇</div>
+      <h3>Material Terbaik</h3>
+      <p>Kami hanya menggunakan bahan baku berkualitas tinggi yang telah terseleksi untuk daya tahan, performa, dan keamanan. Kualitas dimulai dari pemilihan material, bukan hanya proses akhir.</p>
+    </div>
+    <div class="unggulan-card">
+      <div class="unggulan-icon">📈</div>
+      <h3>Produksi Scalable</h3>
+      <p>Kapasitas mass production yang stabil dan fleksibel — siap memenuhi order skala kecil hingga besar dengan lead time yang efisien dan kualitas yang terjaga di setiap batch produksi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PEMBELIAN -->
+<section id="pembelian">
+  <div class="section-label">Saluran Pembelian</div>
+  <h2 class="section-title">Cara Pembelian & Distribusi</h2>
+  <p class="section-intro">Kami melayani berbagai segmen pasar — dari pembelian retail hingga kemitraan B2B skala industri. Temukan saluran yang paling sesuai dengan kebutuhan Anda.</p>
+  <div class="buy-grid reveal">
+    <div class="buy-card">
+      <div class="buy-icon">🏢</div>
+      <h3>B2B / Industri</h3>
+      <p>Solusi produksi massal untuk perusahaan, distributor, dan mitra bisnis. Kami siap memenuhi kebutuhan order skala besar dengan harga kompetitif dan kualitas terjamin.</p>
+      <a href="https://wa.me/6285159004377?text=Halo,%20saya%20ingin%20request%20penawaran%20B2B%20dari%20CV%20Sopandi%20Tekno%20Utama" target="_blank" class="btn-primary">Request Penawaran</a>
+    </div>
+    <div class="buy-card featured">
+      <div class="buy-badge">Tersedia Online</div>
+      <div class="buy-icon">🛒</div>
+      <h3>Pembelian Retail</h3>
+      <p>Produk kami tersedia di berbagai platform marketplace terpercaya. Belanja mudah, aman, dan langsung dari produsen resmi kami.</p>
+      <div style="display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;">
+        <span style="background:rgba(255,255,255,0.15);padding:0.3rem 0.8rem;font-size:0.78rem;border-radius:2px;">🛍 Shopee</span>
+        <span style="background:rgba(255,255,255,0.15);padding:0.3rem 0.8rem;font-size:0.78rem;border-radius:2px;">📱 TikTok Shop</span>
+      </div>
+      <a href="#" class="btn-primary">Beli Sekarang</a>
+    </div>
+    <div class="buy-card">
+      <div class="buy-icon">🤝</div>
+      <h3>Reseller & Partner</h3>
+      <p>Bergabunglah dalam program reseller kami dan dapatkan harga khusus, dukungan pemasaran, serta akses ke produk terbaru sebelum dirilis ke publik.</p>
+      <a href="https://wa.me/6285159004377?text=Halo,%20saya%20ingin%20bergabung%20sebagai%20reseller%20CV%20Sopandi%20Tekno%20Utama" target="_blank" class="btn-outline">Gabung Jadi Reseller</a>
+    </div>
+  </div>
+</section>
+
+<!-- MITRA -->
+<section id="mitra">
+  <div class="section-label">Jaringan Bisnis</div>
+  <h2 class="section-title">Mitra & Distributor Kami</h2>
+  <p class="section-intro">Dipercaya oleh ratusan distributor, bengkel, dan mitra bisnis yang tersebar di seluruh wilayah Indonesia.</p>
+  <div class="mitra-grid reveal">
+    <div class="mitra-logo">Distributor Bandung</div>
+    <div class="mitra-logo">Mitra Jakarta</div>
+    <div class="mitra-logo">Partner Surabaya</div>
+    <div class="mitra-logo">Reseller Medan</div>
+    <div class="mitra-logo">Mitra Makassar</div>
+    <div class="mitra-logo">Partner Bali</div>
+  </div>
+  <p style="text-align:center;color:var(--silver);font-size:0.82rem;margin-top:1.5rem;letter-spacing:0.08em;">Dan ratusan mitra lainnya di seluruh Indonesia</p>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta-banner">
+  <h2>Siap Memulai Kerja Sama?</h2>
+  <p>Hubungi tim kami sekarang untuk informasi produk, harga grosir, atau program kemitraan. Kami siap melayani kebutuhan bisnis Anda.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/6285159004377?text=Halo,%20saya%20ingin%20mengetahui%20lebih%20lanjut%20tentang%20CV%20Sopandi%20Tekno%20Utama" target="_blank" class="btn-primary">💬 Hubungi Kami Sekarang</a>
+    <a href="#kontak" class="btn-outline">📋 Mulai Kerja Sama</a>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="kontak">
+  <div class="section-label">Hubungi Kami</div>
+  <h2 class="section-title">Kontak & Lokasi</h2>
+  <div class="kontak-grid reveal">
+    <div class="kontak-info">
+      <h3>Informasi Kontak</h3>
+      <div class="kontak-item">
+        <div class="kontak-ico">📍</div>
+        <div>
+          <h4>Alamat</h4>
+          <p>Ciwidey, Kabupaten Bandung,<br>Jawa Barat, Indonesia</p>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-ico">📱</div>
+        <div>
+          <h4>WhatsApp</h4>
+          <a href="https://wa.me/6285159004377" target="_blank">+62 851-5900-4377</a>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-ico">📧</div>
+        <div>
+          <h4>Email</h4>
+          <a href="mailto:hrd2tcfactory@gmail.com">hrd2tcfactory@gmail.com</a>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-ico">📸</div>
+        <div>
+          <h4>Instagram</h4>
+          <a href="https://instagram.com/2tcfactory" target="_blank">@2tcfactory</a>
+        </div>
+      </div>
+      <div style="margin-top:2rem;">
+        <a href="https://wa.me/6285159004377?text=Halo,%20saya%20ingin%20bertanya%20tentang%20produk%20CV%20Sopandi%20Tekno%20Utama" target="_blank" class="btn-primary" style="display:inline-block;">💬 Chat WhatsApp Sekarang</a>
+      </div>
+    </div>
+    <div class="kontak-form">
+      <h3>Kirim Pesan</h3>
+      <div class="form-group">
+        <label>Nama Lengkap / Perusahaan</label>
+        <input type="text" placeholder="Nama atau nama perusahaan Anda"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="email@perusahaan.com"/>
+      </div>
+      <div class="form-group">
+        <label>No. WhatsApp</label>
+        <input type="tel" placeholder="+62 xxx xxxx xxxx"/>
+      </div>
+      <div class="form-group">
+        <label>Keperluan</label>
+        <select>
+          <option value="">Pilih keperluan Anda</option>
+          <option>Request Penawaran B2B</option>
+          <option>Informasi Produk</option>
+          <option>Program Reseller</option>
+          <option>Kerja Sama Distribusi</option>
+          <option>Lainnya</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Pesan</label>
+        <textarea placeholder="Tuliskan kebutuhan atau pertanyaan Anda..."></textarea>
+      </div>
+      <button onclick="sendWA()" class="btn-primary" style="width:100%;text-align:center;border:none;font-size:0.95rem;">Kirim via WhatsApp ➜</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo-text">CV SOPANDI TEKNO UTAMA</span>
+      <span class="tagline">Driven by Innovation, Powered by Precision</span>
+      <p>Produsen aksesoris otomotif berbasis CNC Machining. Berdiri sejak 2019, melayani pasar marketplace dan distributor di seluruh Indonesia.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigasi</h4>
+      <ul>
+        <li><a href="#about">Tentang Kami</a></li>
+        <li><a href="#produk">Produk Kami</a></li>
+        <li><a href="#teknologi">Teknologi</a></li>
+        <li><a href="#unit">Unit Usaha</a></li>
+        <li><a href="#pembelian">Cara Pembelian</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Unit Usaha</h4>
+      <ul>
+        <li><a href="#unit">2TC Factory</a></li>
+        <li><a href="#unit">Two Stroke</a></li>
+        <li><a href="#unit">Stechking Shop</a></li>
+        <li><a href="#unit">Proper CVT</a></li>
+        <li><a href="#unit">E-Bolt</a></li>
+        <li><a href="#unit">BOS Project</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 CV Sopandi Tekno Utama. All rights reserved. | Ciwidey, Kabupaten Bandung, Jawa Barat</p>
+    <div class="footer-socials">
+      <a href="https://instagram.com/2tcfactory" target="_blank" class="social-btn">IG</a>
+      <a href="https://wa.me/6285159004377" target="_blank" class="social-btn">WA</a>
+      <a href="mailto:hrd2tcfactory@gmail.com" class="social-btn">@</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/6285159004377?text=Halo,%20saya%20ingin%20bertanya%20tentang%20CV%20Sopandi%20Tekno%20Utama" target="_blank" class="wa-float" title="Chat WhatsApp">💬</a>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // WA form send
+  function sendWA() {
+    const nama = document.querySelector('input[type=text]').value || '-';
+    const keperluan = document.querySelector('select').value || 'Informasi Umum';
+    const pesan = document.querySelector('textarea').value || '-';
+    const text = encodeURIComponent(`Halo, saya ${nama}.\nKeperluan: ${keperluan}\nPesan: ${pesan}`);
+    window.open(`https://wa.me/6285159004377?text=${text}`, '_blank');
+  }
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
